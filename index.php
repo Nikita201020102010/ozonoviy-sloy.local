@@ -11,7 +11,11 @@ $result = mysqli_query($conn, $query);
 <div class="products-grid">
     <?php while ($product = mysqli_fetch_assoc($result)): ?>
         <div class="product-card">
-            <img src="/assets/img/products/<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['title']) ?>">
+            <?php 
+            $img = $product['image'];
+            $src = str_starts_with($img, 'assets/') ? '/' . $img : '/assets/img/products/' . $img;
+            ?>
+            <img src="<?= htmlspecialchars($src) ?>" alt="<?= htmlspecialchars($product['title']) ?>">
             <h3><?= htmlspecialchars($product['title']) ?></h3>
             <p><?= htmlspecialchars($product['description']) ?></p>
             <div class="product-price"><?= number_format($product['price'], 0, '', ' ') ?> ₽</div>

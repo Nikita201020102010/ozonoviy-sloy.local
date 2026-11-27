@@ -41,7 +41,7 @@ if (!empty($cart)) {
     <?php if (empty($products)): ?>
         <p>Ваша корзина пуста. <a href="index.php">Вернуться в каталог</a></p>
     <?php else: ?>
-        <table border="1" cellpadding="10" cellspacing="0" width="100%">
+        <table border="1" cellpadding="10" cellspacing="10" width="100%">
             <thead>
                 <tr>
                     <th>Название</th>

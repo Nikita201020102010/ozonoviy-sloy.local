@@ -21,9 +21,8 @@
                     <a href="/register.php">Регистрация</a>
                 <?php endif; ?>
                 <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin'): ?>
-    <a href="admin/add-product.php">Админ-панель</a>
-<?php endif; ?>
-
+            <a href="admin/add-product.php">Админ-панель</a>
+            <?php endif; ?>
             </nav>
         </div>
     </header>
