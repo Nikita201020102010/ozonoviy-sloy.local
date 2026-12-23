@@ -15,6 +15,7 @@
                 <a href="/cart.php">Корзина</a>
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <span>Привет, <?= htmlspecialchars($_SESSION['user_name']) ?>!</span>
+                    <a href="/profile.php">Профиль</a>
                     <a href="/actions/logout.php">Выйти</a>
                 <?php else: ?>
                     <a href="/login.php">Войти</a>

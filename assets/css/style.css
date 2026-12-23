@@ -21,5 +21,221 @@ h1 { margin-bottom: 20px; }
 .btn { display: block; text-align: center; background: #005bff; color: #fff; padding: 10px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; font-size: 15px; }
 .btn:hover { background: #0046c7; }
 
+/* Личный кабинет */
+.profile-wrapper {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.profile-header {
+    margin-bottom: 25px;
+}
+
+.profile-header h1 {
+    margin: 0 0 5px 0;
+    font-size: 28px;
+    color: #222;
+}
+
+.profile-header p {
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.profile-card h2 {
+    margin: 0 0 20px 0;
+    font-size: 19px;
+    color: #111827;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Список данных пользователя */
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+/* Общие элементы форм (Профиль + Вход/Регистрация) */
+.password-form,
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #111827;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #005bff;
+    box-shadow: 0 0 0 3px rgba(0, 91, 255, 0.12);
+}
+
+.input-hint {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 18px;
+    background-color: #005bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #0046c7;
+}
+
+/* Окна входа и регистрации */
+.auth-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 15px 40px;
+    min-height: calc(100vh - 180px);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.auth-header h1 {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    color: #111827;
+}
+
+.auth-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.auth-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.auth-footer a {
+    color: #005bff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Уведомления */
+.alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.alert-error {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background-color: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
 /* Подвал */
-.footer { background: #222; color: #aaa; text-align: center; padding: 20px 0; margin-top: 40px; }
+.footer { background: #222; color: #aaa; text-align: center; padding: 20px 0; margin-top: auto; }

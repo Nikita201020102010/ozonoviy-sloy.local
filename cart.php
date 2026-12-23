@@ -1,36 +1,43 @@
 <?php
-session_start();
-require 'config/db.php';
+declare(strict_types=1);
 
-// Удаление одного товара или очистка всей корзины по GET-параметру
+require_once __DIR__ . '/core.php';
+
+use App\Repositories\ProductRepository;
+
 if (isset($_GET['remove'])) {
-    $remove_id = (int)$_GET['remove'];
-    unset($_SESSION['cart'][$remove_id]);
+    $removeId = (int)$_GET['remove'];
+    unset($_SESSION['cart'][$removeId]);
     header('Location: cart.php');
-    exit;
+    exit();
 }
 
 if (isset($_GET['clear'])) {
     unset($_SESSION['cart']);
     header('Location: cart.php');
-    exit;
+    exit();
 }
 
-require 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 
 $cart = $_SESSION['cart'] ?? [];
-$products = [];
-$total_price = 0;
+$cartItems = [];
+$totalPrice = 0.0;
 
 if (!empty($cart)) {
-    $ids = implode(',', array_map('intval', array_keys($cart)));
-    $result = mysqli_query($conn, "SELECT * FROM products WHERE id IN ($ids)");
+    $productRepo = new ProductRepository($pdo);
+    $products = $productRepo->findByIds(array_keys($cart));
 
-    while ($row = mysqli_fetch_assoc($result)) {
-        $row['quantity'] = $cart[$row['id']];
-        $row['subtotal'] = $row['price'] * $row['quantity'];
-        $total_price += $row['subtotal'];
-        $products[] = $row;
+    foreach ($products as $product) {
+        $qty = (int)$cart[$product->getId()];
+        $subtotal = $product->getPrice() * $qty;
+        $totalPrice += $subtotal;
+
+        $cartItems[] = [
+            'product'  => $product,
+            'quantity' => $qty,
+            'subtotal' => $subtotal,
+        ];
     }
 }
 ?>
@@ -38,7 +45,7 @@ if (!empty($cart)) {
 <div class="container">
     <h1>Корзина</h1>
 
-    <?php if (empty($products)): ?>
+    <?php if (empty($cartItems)): ?>
         <p>Ваша корзина пуста. <a href="index.php">Вернуться в каталог</a></p>
     <?php else: ?>
         <table border="1" cellpadding="10" cellspacing="10" width="100%">
@@ -52,19 +59,20 @@ if (!empty($cart)) {
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($products as $item): ?>
+                <?php foreach ($cartItems as $item): ?>
+                    <?php $product = $item['product']; ?>
                     <tr>
-                        <td><?= htmlspecialchars($item['name'] ?? $item['title']) ?></td>
-                        <td><?= $item['price'] ?> ₽</td>
+                        <td><?= htmlspecialchars($product->getTitle()) ?></td>
+                        <td><?= $product->getPrice() ?> ₽</td>
                         <td><?= $item['quantity'] ?></td>
                         <td><?= $item['subtotal'] ?> ₽</td>
-                        <td><a href="cart.php?remove=<?= $item['id'] ?>">Удалить</a></td>
+                        <td><a href="cart.php?remove=<?= $product->getId() ?>">Удалить</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
 
-        <h3>Итого к оплате: <?= $total_price ?> ₽</h3>
+        <h3>Итого к оплате: <?= $totalPrice ?> ₽</h3>
         <p><a href="cart.php?clear=1">Очистить корзину</a></p>
 
         <hr>
@@ -79,4 +87,4 @@ if (!empty($cart)) {
     <?php endif; ?>
 </div>
 
-<?php require 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

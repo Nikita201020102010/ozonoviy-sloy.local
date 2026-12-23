@@ -1,13 +1,21 @@
 <?php
+declare(strict_types=1);
+
 $host = 'MySQL-8.0';
+$db   = 'shop_db';
 $user = 'root';
-$pass = ''; // Если не пустит, попробуйте указать 'root'
-$db_name = 'shop_db';
+$pass = '';
+$charset = 'utf8mb4';
 
-$conn = mysqli_connect($host, $user, $pass, $db_name);
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
 
-if (!$conn) {
-    die("Ошибка подключения к БД: " . mysqli_connect_error());
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (PDOException $e) {
+    die('Ошибка подключения к БД: ' . $e->getMessage());
 }
-mysqli_set_charset($conn, "utf8mb4");
-?>
